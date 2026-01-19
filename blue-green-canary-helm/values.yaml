@@ -1,0 +1,15 @@
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: "1.25"
+  pullPolicy: IfNotPresent
+
+service:
+  name: nginx-svc
+  type: ClusterIP
+  port: 80
+
+blueGreen:
+  previewService: nginx-preview-svc
+  activeService: nginx-svc
